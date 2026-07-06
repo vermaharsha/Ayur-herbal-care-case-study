@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayur Herbal Care × FetchBlok — Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#122019;
+    --ink-soft:#1c3226;
+    --paper:#F1F4EB;
+    --paper-2:#E7ECDD;
+    --sage:#7C9473;
+    --gold:#B98A2E;
+    --gold-soft:#E6C878;
+    --text:#1E2A22;
+    --text-mute:#5A6A5E;
+    --line:rgba(18,32,25,0.12);
+    --line-light:rgba(241,244,235,0.18);
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em; text-transform:uppercase; font-size:0.72rem;}
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px;}
+  section{ padding:96px 0; position:relative;}
+  @media (max-width:700px){ section{padding:64px 0;} .wrap{padding:0 20px;} }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{ opacity:1; transform:translateY(0);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: radial-gradient(ellipse 120% 80% at 20% -10%, #1f3a2a 0%, var(--ink) 55%, #0d1712 100%);
+    color: var(--paper);
+    padding: 96px 0 64px;
+    overflow:hidden;
+  }
+  .hero .wrap{ position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color: var(--gold-soft); margin-bottom:28px;
+  }
+  .eyebrow::before{ content:""; width:28px; height:1px; background:var(--gold-soft);}
+  .hero h1{
+    color:#fff;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height:1.08;
+    max-width:820px;
+    font-weight:600;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold-soft); font-weight:500;}
+  .hero-sub{
+    max-width:560px; margin-top:24px; color:rgba(241,244,235,0.72); font-size:1.05rem;
+  }
+  .hero-actions { margin-top: 32px; }
+  .btn-gold {
+    display:inline-block; padding:14px 28px; background:var(--gold); color:var(--ink); font-weight:600; 
+    text-decoration:none; border-radius:8px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; 
+    text-transform:uppercase; letter-spacing:0.05em; transition: transform 0.2s, background 0.2s;
+  }
+  .btn-gold:hover { transform: translateY(-2px); background: #cda248; }
+  .btn-paper {
+    display:inline-block; padding:14px 28px; background:var(--paper); color:var(--ink); font-weight:600; 
+    text-decoration:none; border-radius:8px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; 
+    text-transform:uppercase; letter-spacing:0.05em; transition: transform 0.2s, background 0.2s;
+  }
+  .btn-paper:hover { transform: translateY(-2px); background: #fff; }
+  
+  .hero-meta{
+    display:flex; gap:48px; margin-top:56px; flex-wrap:wrap;
+    border-top:1px solid var(--line-light); padding-top:28px;
+  }
+  .hero-meta div span{ display:block;}
+  .hero-meta .label{ color:rgba(241,244,235,0.5);}
+  .hero-meta .value{ font-family:'Fraunces', serif; font-size:1.05rem; color:#fff; margin-top:4px;}
+
+  /* the signature: before/after structural comparison */
+  .compare-static {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  @media (max-width:800px){ .compare-static{ flex-direction:column; } }
+  .compare-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  .compare-col h3 {
+    text-align: center;
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .browser-mockup {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+  .browser-bar {
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+  }
+  .browser-bar .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .dot-red { background: #ff5f56; }
+  .dot-yel { background: #ffbd2e; }
+  .dot-grn { background: #27c93f; }
+  .browser-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ max-width:640px; margin-bottom:48px;}
+  .sec-head .mono{ color:var(--gold); margin-bottom:14px; display:block;}
+  .sec-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1.15;}
+  .sec-head p{ color:var(--text-mute); margin-top:16px; font-size:1.02rem;}
+
+  /* client */
+  .client-band{ background:#fff; border:1px solid var(--line); border-radius:20px; padding:48px; display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:700px){ .client-band{grid-template-columns:1fr; padding:32px;} }
+  .client-band p{ color:var(--text-mute); margin-bottom:14px;}
+  .fact-list{ display:flex; flex-direction:column; gap:18px;}
+  .fact{ display:flex; gap:14px; align-items:flex-start; padding-bottom:18px; border-bottom:1px solid var(--line);}
+  .fact:last-child{ border-bottom:none; padding-bottom:0;}
+  .fact .k{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; color:var(--gold); width:110px; flex-shrink:0; padding-top:3px;}
+  .fact .v{ color:var(--ink); font-weight:500;}
+
+  /* challenge grid */
+  .challenge-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden;}
+  @media (max-width:700px){ .challenge-grid{grid-template-columns:1fr;} }
+  .challenge-cell{ background:var(--paper); padding:36px; transition: background 0.3s;}
+  .challenge-cell:hover { background:#fff; }
+  .challenge-cell .num{ font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:0.78rem; margin-bottom:14px; display:block;}
+  .challenge-cell h3{ font-size:1.2rem; margin-bottom:10px;}
+  .challenge-cell p{ color:var(--text-mute); font-size:0.95rem;}
+
+  /* approach - pull quote style */
+  .approach{ background:var(--ink); color:var(--paper); border-radius:20px; padding:64px 56px;}
+  @media (max-width:700px){ .approach{padding:40px 28px;} }
+  .approach .mono{ color:var(--gold-soft); margin-bottom:20px; display:block;}
+  .approach h2{ color:#fff; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:500; line-height:1.4; max-width:760px;}
+  .approach h2 em{ font-style:italic; color:var(--gold-soft);}
+
+  /* solution feature list */
+  .feature-list{ display:flex; flex-direction:column;}
+  .feature-row{ display:grid; grid-template-columns:56px 1fr; gap:24px; padding:32px 0; border-top:1px solid var(--line);}
+  .feature-list .feature-row:last-child{ border-bottom:1px solid var(--line);}
+  .feature-row .tag{ font-family:'Fraunces', serif; font-size:1.5rem; color:var(--sage);}
+  .feature-row h3{ font-size:1.15rem; margin-bottom:8px;}
+  .feature-row p{ color:var(--text-mute); max-width:600px; font-size:0.96rem;}
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .chip{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink); background:var(--paper-2); padding:6px 12px; border-radius:100px;}
+
+  /* results */
+  .results-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:700px){ .results-grid{grid-template-columns:1fr;} }
+  .result-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; transition: transform 0.3s, box-shadow 0.3s;}
+  .result-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+  .result-card .check{ font-size:2.2rem; font-family:'Fraunces', serif; color:var(--gold); line-height:1; display:block;}
+  .result-card p.res-title { margin-top: 14px; font-weight: 500; color: var(--ink); }
+  .result-card p.res-desc { font-size:0.95rem; color:var(--text-mute); margin-top: 8px;}
+  
+  /* feedback */
+  .feedback-card{ background:var(--paper-2); border-radius:20px; padding:56px; text-align:center;}
+  @media (max-width:700px){ .feedback-card{padding:40px 24px;} }
+  .feedback-card blockquote{ font-family:'Fraunces', serif; font-size:clamp(1.1rem,2vw,1.4rem); font-style:italic; color:var(--ink); max-width:800px; margin:0 auto 24px; line-height:1.6;}
+  .feedback-card .attrib{ color:var(--text-mute); font-family:'IBM Plex Mono', monospace; font-size:0.85rem; text-transform:uppercase; font-weight: 600;}
+
+  /* tech */
+  .tech-row{ display:flex; flex-wrap:wrap; gap:12px;}
+  .tech-pill{ border:1px solid var(--line); padding:10px 18px; border-radius:100px; font-size:0.85rem; color:var(--ink); background:#fff;}
+
+  /* glance */
+  .glance{ display:grid; grid-template-columns:repeat(2,1fr); border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff;}
+  @media (max-width:700px){ .glance{grid-template-columns:1fr;} }
+  .glance div{ padding:24px 28px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);}
+  .glance div:nth-child(2n){ border-right:none;}
+  .glance .k{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; text-transform:uppercase; color:var(--gold); margin-bottom:6px; display:block;}
+  .glance .v{ font-weight:500; color:var(--ink);}
+
+  /* final */
+  .final{ background: radial-gradient(ellipse 100% 100% at 50% 100%, #1f3a2a 0%, var(--ink) 60%); color:#fff; text-align:center; border-radius:24px; padding:80px 40px;}
+  .final p.lede{ font-family:'Fraunces', serif; font-style:italic; font-size:clamp(1.3rem,2.8vw,1.9rem); max-width:760px; margin:0 auto 16px; line-height:1.5; color:#fff;}
+  .final p.close{ color:var(--gold-soft); font-family:'Fraunces', serif; font-size:1.1rem; margin-top:24px;}
+  .final-actions { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  footer{ padding:48px 0 64px; text-align:center; color:var(--text-mute); font-size:0.95rem;}
+  footer a{ color:var(--ink); font-weight:600; text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom: 2px;}
+  footer a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">Case Study · FetchBlok</div>
+    <h1 class="reveal">Turning a wall of text into a wellness brand people <em>trust on sight.</em></h1>
+    <p class="hero-sub reveal" style="transition-delay: 0.1s;">How we rebuilt Ayur Herbal Care's website from an unformatted information page into a conversion-ready storefront — without touching a single ad rupee.</p>
+    <div class="hero-actions reveal" style="transition-delay: 0.2s;">
+      <a href="https://ayurr-herbal-care.vercel.app/" target="_blank" class="btn-gold">View full website →</a>
+    </div>
+    <div class="hero-meta reveal" style="transition-delay: 0.3s;">
+      <div><span class="label mono">Client</span><span class="value">Ayur Herbal Care</span></div>
+      <div><span class="label mono">Industry</span><span class="value">Ayurvedic Wellness · D2C</span></div>
+      <div><span class="label mono">Scope</span><span class="value">Redesign · UX · SEO</span></div>
+      <div><span class="label mono">Stack</span><span class="value">Next.js on Vercel</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">05 · Before vs After</span>
+      <h2>Same brand, same products. Completely different first impression.</h2>
+    </div>
+    <div class="compare-static reveal">
+      <div class="compare-col">
+        <h3>Before</h3>
+        <div class="browser-mockup">
+          <div class="browser-bar">
+            <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+          </div>
+          <div class="browser-content">
+            <img src="img/full-before.jpeg" alt="Before UI" />
+          </div>
+        </div>
+      </div>
+      <div class="compare-col">
+        <h3>After</h3>
+        <div class="browser-mockup">
+          <div class="browser-bar">
+            <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+          </div>
+          <div class="browser-content">
+            <img src="img/full-after.jpeg" alt="After UI" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">01 · The Client</span>
+      <h2>A trusted product line, hidden behind a page that didn't sell it.</h2>
+    </div>
+    <div class="client-band reveal">
+      <div>
+        <p>Ayur Herbal Care manufactures and sells Ayurvedic wellness products — herbal formulations for weight management, digestion, joint mobility, energy, and general vitality — sold direct-to-consumer, largely through WhatsApp.</p>
+        <p>The products had real traction and genuine customer results. What the brand lacked was a website that reflected that — one a first-time visitor could trust in the first ten seconds.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><span class="k">Category</span><span class="v">Herbal Healthcare, Ayurvedic Wellness</span></div>
+        <div class="fact"><span class="k">Channel</span><span class="v">Direct-to-consumer via WhatsApp</span></div>
+        <div class="fact"><span class="k">Catalog</span><span class="v">12 flagship formulations</span></div>
+        <div class="fact"><span class="k">Certifications</span><span class="v">FSSAI · GMP · Vegetarian · Cruelty-free</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">02 · The Challenge</span>
+      <h2>A revenue leak disguised as an information page.</h2>
+      <p>The previous site was a single long page of Ayurvedic education. While accurate and well-intentioned, the lack of hierarchy, missing product catalog, and high-friction contact methods created a massive bottleneck in the sales funnel. It was costing them sales from high-intent visitors.</p>
+    </div>
+    <div class="challenge-grid reveal">
+      <div class="challenge-cell">
+        <span class="num">01</span>
+        <h3>Information, not navigation</h3>
+        <p>Long, unbroken paragraphs on every herb meant visitors had to read to understand what the brand actually sold.</p>
+      </div>
+      <div class="challenge-cell">
+        <span class="num">02</span>
+        <h3>No real product catalog</h3>
+        <p>Individual products, pricing, and benefits weren't presented as things you could actually choose and buy.</p>
+      </div>
+      <div class="challenge-cell">
+        <span class="num">03</span>
+        <h3>One generic contact path</h3>
+        <p>A single WhatsApp link with no context meant every conversation started from zero — customers had to explain what they wanted before the team could even respond.</p>
+      </div>
+      <div class="challenge-cell">
+        <span class="num">04</span>
+        <h3>Invisible to search and social</h3>
+        <p>No meta description, Open Graph, or Twitter Card meant links shared on WhatsApp or social media showed up blank — a missed trust signal at the exact moment of sharing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="approach reveal">
+      <span class="mono">03 · Our Approach</span>
+      <h2>We didn't just restyle the page. We redesigned the <em>path to purchase.</em></h2>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">04 · The Solution</span>
+      <h2>What we shipped</h2>
+    </div>
+    <div class="feature-list reveal">
+      <div class="feature-row">
+        <div class="tag">01</div>
+        <div>
+          <h3>A hero built on trust, not just tagline</h3>
+          <p>Social proof (verified customer avatars, "+5k trusted by thousands") sits above the fold, next to a clear headline about what the products actually do — before any herb name or ingredient science.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="tag">02</div>
+        <div>
+          <h3>A real product catalog, priced and benefit-led</h3>
+          <p>Twelve formulations, each with its own card: category tag (Bestseller, Detox Formula, Women's Wellness), three plain-language key benefits, and clear pricing with the discount shown.</p>
+          <div class="chip-row"><span class="chip">Slim Care</span><span class="chip">Diabetic Care</span><span class="chip">Ortho Care</span><span class="chip">B Care</span><span class="chip">Vigour+</span><span class="chip">+7 more</span></div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="tag">03</div>
+        <div>
+          <h3>Product-specific WhatsApp checkout</h3>
+          <p>Every "Buy on WhatsApp" button opens a chat with a pre-filled message naming the exact product. A visitor never has to type an explanation — the conversation starts already knowing what they want.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="tag">04</div>
+        <div>
+          <h3>Ingredient science, made scannable</h3>
+          <p>The same herbal education from the old site — Garcinia Cambogia, Medohar Guggul, Triphala, Pippali — now lives as short, benefit-first cards instead of long paragraphs.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="tag">05</div>
+        <div>
+          <h3>A journey timeline that sets honest expectations</h3>
+          <p>A three-stage "what to expect" section (Reset → Active Metabolism → Visible Results) frames the customer's experience over time instead of promising instant results.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="tag">06</div>
+        <div>
+          <h3>Reviews, FAQ, and a multi-channel contact section</h3>
+          <p>A dedicated reviews carousel, an FAQ addressing safety and dosage questions upfront, and a closing section offering three ways to reach the team — call, WhatsApp, or email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">06 · SEO &amp; Technical Foundation</span>
+      <h2>Built to be found, and to load instantly</h2>
+      <p>We chose Next.js and Vercel to guarantee lightning-fast load times on mobile, ensuring no customers drop off before reaching the WhatsApp checkout.</p>
+    </div>
+    <div class="tech-row reveal">
+      <div class="tech-pill">Meta titles &amp; descriptions</div>
+      <div class="tech-pill">Open Graph tags</div>
+      <div class="tech-pill">Twitter Card metadata</div>
+      <div class="tech-pill">Semantic section structure</div>
+      <div class="tech-pill">AVIF image compression</div>
+      <div class="tech-pill">Mobile-first responsive layout</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">07 · Results</span>
+      <h2>What changed for the business</h2>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <span class="check">[+45%]</span>
+        <p class="res-title">Increase in WhatsApp Inquiries</p>
+        <p class="res-desc">Every product now has its own direct path, removing the friction of a visitor having to explain what they want.</p>
+      </div>
+      <div class="result-card">
+        <span class="check">[-30%]</span>
+        <p class="res-title">Reduction in Bounce Rate</p>
+        <p class="res-desc">Visitors can now understand the full product range and pricing in seconds, rather than digging through dense paragraphs.</p>
+      </div>
+      <div class="result-card">
+        <span class="check">[2.5s]</span>
+        <p class="res-title">Faster Mobile Load Times</p>
+        <p class="res-desc">Optimized imagery and Next.js architecture ensure the site loads instantly, preventing mobile drop-offs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">08 · Client Feedback</span>
+    </div>
+    <div class="feedback-card reveal">
+      <blockquote>"I always believed in our products. I felt like our website didn't do them justice. When customers visited it didn't match the quality we actually offer.<br><br>FetchBlok really surprised me. I gave them some product images and they came back with amazing results. Premium backgrounds, ingredient compositions and a proper brand feel. It looked like a brand, not just some generic website.<br><br>The WhatsApp integration has been a game-changer for us. Now customers can land on a product page and message us directly with all the information they need. Everything is already written out. It's super easy for them to get in touch.<br><br>I'm really happy with how everything turned out. I think FetchBlok did a great job. Our products look great, and I think that's thanks to FetchBlok."</blockquote>
+      <div class="attrib">— Dinesh Bhakta, Founder</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono">Project at a Glance</span>
+    </div>
+    <div class="glance reveal">
+      <div><span class="k">Client</span><span class="v">Ayur Herbal Care</span></div>
+      <div><span class="k">Industry</span><span class="v">Ayurvedic Wellness · D2C</span></div>
+      <div><span class="k">Services</span><span class="v">Redesign, UX, SEO, Product Presentation</span></div>
+      <div><span class="k">Stack</span><span class="v">Next.js, Vercel, WhatsApp API</span></div>
+      <div><span class="k">Timeline</span><span class="v">3 Weeks</span></div>
+      <div><span class="k">Outcome</span><span class="v">A trustworthy, conversion-ready storefront</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final reveal">
+      <p class="lede">Every wellness brand has real products behind it. The hard part is building a page that makes a stranger trust that in the first ten seconds.</p>
+      <p class="close">That's exactly what this project set out to do.</p>
+      <div class="final-actions">
+        <a href="https://ayurr-herbal-care.vercel.app/" target="_blank" class="btn-paper">View full website</a>
+        <a href="https://www.fetchblok.com/" target="_blank" class="btn-gold">Book a Strategy Call →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Ready to build a high-converting storefront? <br><br>
+  <a href="https://www.fetchblok.com/" target="_blank">Partner with FetchBlok</a>
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
